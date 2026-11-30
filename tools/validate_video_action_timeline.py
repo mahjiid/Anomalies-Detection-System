@@ -28,12 +28,26 @@ def seconds(value):
             + int(secs) + int(millis) / 1000)
 
 
+class DuplicateJSONKeyError(ValueError):
+    """Raised when a JSON object repeats a key."""
+
+
+def _reject_duplicate_json_keys(pairs):
+    """Build JSON objects while rejecting keys that would otherwise be overwritten."""
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise DuplicateJSONKeyError(f"duplicate JSON object key {key!r}")
+        result[key] = value
+    return result
+
+
 def load_taxonomy(path):
     """Load a project-specific JSON allowlist for supported categorical fields."""
     try:
         with open(path, encoding="utf-8") as stream:
-            raw = json.load(stream)
-    except (OSError, json.JSONDecodeError) as exc:
+            raw = json.load(stream, object_pairs_hook=_reject_duplicate_json_keys)
+    except (OSError, json.JSONDecodeError, DuplicateJSONKeyError) as exc:
         raise ValueError(f"cannot read taxonomy: {exc}") from exc
 
     if not isinstance(raw, dict) or not raw:
