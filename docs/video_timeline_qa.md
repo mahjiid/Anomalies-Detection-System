@@ -20,7 +20,7 @@ multiline quoted records.
 
 An optional JSON taxonomy file can constrain project-specific categorical values for `actor`, `action`,
 `interaction`, `instruction_alignment`, and `confidence`. Only fields listed in the file are checked.
-Values are compared case-sensitively after surrounding whitespace is trimmed. Empty cells are left
+JSON object keys must be unique; duplicate keys are rejected rather than silently allowing the last value to overwrite an earlier taxonomy. Values are compared case-sensitively after surrounding whitespace is trimmed. Empty cells are left
 unconstrained so optional metadata can remain blank. `object` and `end_state` are intentionally not
 included in the supported taxonomy fields because they may contain free-text identifiers or outcomes.
 
