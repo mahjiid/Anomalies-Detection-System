@@ -55,6 +55,10 @@ class TaxonomyValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate taxonomy value"):
             self.load('{"action": ["grasp", " grasp "]}')
 
+    def test_loader_rejects_duplicate_json_keys(self):
+        with self.assertRaisesRegex(ValueError, "duplicate JSON object key 'action'"):
+            self.load('{"action": ["grasp"], "action": ["move"]}')
+
     def test_loader_rejects_empty_lists(self):
         with self.assertRaisesRegex(ValueError, "non-empty list"):
             self.load('{"action": []}')
